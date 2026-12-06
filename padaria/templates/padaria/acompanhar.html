@@ -1,0 +1,15 @@
+{% extends "padaria/base.html" %}
+
+{% block titulo %}Acompanhar pedido{% endblock %}
+
+{% block conteudo %}
+<section class="centralizado">
+  <h1>Acompanhe seu pedido</h1>
+  <p>Digite o código de 6 letras que apareceu quando você fez o pedido.</p>
+  <form method="get" class="formulario formulario--estreito">
+    <label>{{ form.codigo.label }} {{ form.codigo }}</label>
+    {{ form.codigo.errors }}
+    <button class="botao botao--largo" type="submit">Ver situação</button>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends "padaria/base.html" %}
+{% load padaria_extras %}
+
+{% block titulo %}Início{% endblock %}
+
+{% block conteudo %}
+<section class="hero">
+  <div class="hero__texto">
+    <p class="rotulo">Pão quentinho, sem perder tempo</p>
+    <h1>Encomende agora, retire na hora marcada.</h1>
+    <p>Monte sua sacola pelo site, escolha o horário de retirada ou receba em casa.
+       Cada horário tem um limite de pedidos, então o Balcão Expresso nunca fica cheio.</p>
+    <div class="hero__acoes">
+      <a class="botao" href="{% url 'padaria:cardapio' %}">Montar meu pedido</a>
+      <a class="botao botao--claro" href="{% url 'padaria:acompanhar' %}">Já pedi: acompanhar</a>
+    </div>
+  </div>
+
+  <aside class="quadro">
+    <h2 class="quadro__titulo">🔥 Saindo do forno</h2>
+    <ul class="quadro__lista">
+      {% for fornada in proximas_fornadas %}
+        <li>
+          <span class="quadro__hora">{{ fornada.horario|time:"H:i" }}</span>
+          <span>{{ fornada.produto.icone }} {{ fornada.produto.nome }}</span>
+        </li>
+      {% empty %}
+        <li>As fornadas de hoje já saíram. Amanhã a primeira é às 6h30!</li>
+      {% endfor %}
+    </ul>
+    <p class="quadro__nota">Agende sua retirada para o horário da fornada e leve o pão ainda morno.</p>
+  </aside>
+</section>
+
+<section class="passos">
+  <div class="passo"><span class="passo__num">1</span><h3>Escolha</h3><p>Veja o cardápio do dia e coloque os produtos na sacola.</p></div>
+  <div class="passo"><span class="passo__num">2</span><h3>Agende</h3><p>Escolha data, horário e se prefere retirar ou receber em casa.</p></div>
+  <div class="passo"><span class="passo__num">3</span><h3>Retire sem fila</h3><p>Diga seu código no Balcão Expresso e pronto.</p></div>
+</section>
+
+<section>
+  <div class="secao__cabecalho">
+    <h2>Os queridinhos da casa</h2>
+    <a href="{% url 'padaria:cardapio' %}">Ver cardápio completo →</a>
+  </div>
+  <div class="grade">
+    {% for produto in destaques %}
+      {% include "padaria/_cartao_produto.html" %}
+    {% endfor %}
+  </div>
+</section>
+
+<section class="categorias">
+  {% for categoria in categorias %}
+    <a class="chip" href="{% url 'padaria:cardapio_categoria' categoria.slug %}">{{ categoria.icone }} {{ categoria.nome }}</a>
+  {% endfor %}
+</section>
+{% endblock %}

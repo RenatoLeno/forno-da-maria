@@ -1,0 +1,41 @@
+{% extends "padaria/base.html" %}
+{% load padaria_extras %}
+
+{% block titulo %}Pedido {{ pedido.codigo }}{% endblock %}
+
+{% block conteudo %}
+<section class="ticket">
+  <p class="rotulo">Seu código</p>
+  <p class="ticket__codigo">{{ pedido.codigo }}</p>
+  <p>Guarde este código. É só dizer no Balcão Expresso{% if pedido.tipo == "ENT" %} ou mostrar ao entregador{% endif %}.</p>
+</section>
+
+<ol class="linha-tempo">
+  {% for rotulo, situacao in pedido.etapas %}
+    <li class="linha-tempo__etapa linha-tempo__etapa--{{ situacao }}">{{ rotulo }}</li>
+  {% endfor %}
+</ol>
+
+<div class="duas-colunas">
+  <div class="painel">
+    <h2>Detalhes</h2>
+    <dl class="dados">
+      <dt>Cliente</dt><dd>{{ pedido.nome_cliente }}</dd>
+      <dt>Modalidade</dt><dd>{{ pedido.get_tipo_display }}</dd>
+      <dt>Quando</dt><dd>{{ pedido.data_agendada|date:"d/m/Y" }} às {{ pedido.horario_agendado|time:"H:i" }}</dd>
+      {% if pedido.endereco %}<dt>Endereço</dt><dd>{{ pedido.endereco }}</dd>{% endif %}
+      <dt>Situação</dt><dd><span class="selo selo--status">{{ pedido.get_status_display }}</span></dd>
+    </dl>
+  </div>
+  <aside class="resumo">
+    <h2>Itens</h2>
+    <ul>
+      {% for item in pedido.itens.all %}
+        <li><span>{{ item.quantidade }} × {{ item.produto.nome }}</span><span>{{ item.subtotal|reais }}</span></li>
+      {% endfor %}
+      {% if pedido.taxa_entrega %}<li><span>Taxa de entrega</span><span>{{ pedido.taxa_entrega|reais }}</span></li>{% endif %}
+    </ul>
+    <p class="resumo__total"><span>Total</span><strong>{{ pedido.total|reais }}</strong></p>
+  </aside>
+</div>
+{% endblock %}

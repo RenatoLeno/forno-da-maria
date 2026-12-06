@@ -1,0 +1,60 @@
+{% extends "padaria/base.html" %}
+{% load padaria_extras %}
+
+{% block titulo %}Finalizar pedido{% endblock %}
+
+{% block conteudo %}
+<h1>Quando você quer seu pedido?</h1>
+
+<div class="duas-colunas">
+  <form method="post" class="formulario">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+
+    <fieldset>
+      <legend>Seus dados</legend>
+      <label>{{ form.nome_cliente.label }} {{ form.nome_cliente }}</label>
+      {{ form.nome_cliente.errors }}
+      <label>{{ form.telefone.label }} {{ form.telefone }}</label>
+      {{ form.telefone.errors }}
+    </fieldset>
+
+    <fieldset>
+      <legend>Como prefere receber</legend>
+      <div class="opcoes">
+        {% for opcao in form.tipo %}
+          <label class="opcao">{{ opcao.tag }} <span>{{ opcao.choice_label }}</span></label>
+        {% endfor %}
+      </div>
+      <label>{{ form.endereco.label }} <small>(só para entrega, taxa de {{ taxa_entrega|reais }})</small> {{ form.endereco }}</label>
+      {{ form.endereco.errors }}
+    </fieldset>
+
+    <fieldset>
+      <legend>Data e horário</legend>
+      <div class="lado-a-lado">
+        <label>{{ form.data_agendada.label }} {{ form.data_agendada }}</label>
+        <label>{{ form.horario_agendado.label }} {{ form.horario_agendado }}</label>
+      </div>
+      {{ form.data_agendada.errors }}
+      {{ form.horario_agendado.errors }}
+      <p class="dica">Aceitamos até {{ limite_por_horario }} pedidos por horário. Assim o Balcão Expresso não forma fila.</p>
+    </fieldset>
+
+    <label>{{ form.observacoes.label }} {{ form.observacoes }}</label>
+
+    <button class="botao botao--largo" type="submit">Confirmar pedido</button>
+  </form>
+
+  <aside class="resumo">
+    <h2>Resumo</h2>
+    <ul>
+      {% for linha in linhas %}
+        <li><span>{{ linha.quantidade }} × {{ linha.produto.nome }}</span><span>{{ linha.subtotal|reais }}</span></li>
+      {% endfor %}
+    </ul>
+    <p class="resumo__total"><span>Produtos</span><strong>{{ total|reais }}</strong></p>
+    <p class="dica">O pagamento é feito na retirada ou na entrega (Pix, cartão ou dinheiro).</p>
+  </aside>
+</div>
+{% endblock %}

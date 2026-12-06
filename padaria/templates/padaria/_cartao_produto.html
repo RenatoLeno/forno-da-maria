@@ -1,0 +1,21 @@
+{% load padaria_extras %}
+<article class="cartao{% if not produto.disponivel %} cartao--off{% endif %}">
+  <a class="cartao__icone" href="{% url 'padaria:produto' produto.slug %}">{{ produto.icone }}</a>
+  <div class="cartao__corpo">
+    <h3><a href="{% url 'padaria:produto' produto.slug %}">{{ produto.nome }}</a></h3>
+    <p>{{ produto.descricao }}</p>
+  </div>
+  <div class="cartao__rodape">
+    <span class="preco">{{ produto.preco|reais }}<small>/{{ produto.unidade }}</small></span>
+    {% if produto.disponivel %}
+      <form method="post" action="{% url 'padaria:sacola_adicionar' produto.id %}" class="adicionar">
+        {% csrf_token %}
+        <input type="hidden" name="proximo" value="{{ request.get_full_path }}">
+        <input type="number" name="quantidade" value="1" min="1" aria-label="Quantidade">
+        <button class="botao botao--pequeno" type="submit">Adicionar</button>
+      </form>
+    {% else %}
+      <span class="selo">Esgotado hoje</span>
+    {% endif %}
+  </div>
+</article>

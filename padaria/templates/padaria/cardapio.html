@@ -1,0 +1,29 @@
+{% extends "padaria/base.html" %}
+
+{% block titulo %}Cardápio{% endblock %}
+
+{% block conteudo %}
+<div class="secao__cabecalho">
+  <h1>Cardápio{% if categoria_atual %} · {{ categoria_atual.nome }}{% endif %}</h1>
+  <form class="busca" method="get">
+    <input type="search" name="q" value="{{ busca }}" placeholder="Buscar pão, doce, salgado...">
+    <button class="botao botao--pequeno" type="submit">Buscar</button>
+  </form>
+</div>
+
+<div class="categorias">
+  <a class="chip{% if not categoria_atual %} chip--ativo{% endif %}" href="{% url 'padaria:cardapio' %}">Tudo</a>
+  {% for categoria in categorias %}
+    <a class="chip{% if categoria_atual and categoria_atual.slug == categoria.slug %} chip--ativo{% endif %}"
+       href="{% url 'padaria:cardapio_categoria' categoria.slug %}">{{ categoria.icone }} {{ categoria.nome }}</a>
+  {% endfor %}
+</div>
+
+<div class="grade">
+  {% for produto in produtos %}
+    {% include "padaria/_cartao_produto.html" %}
+  {% empty %}
+    <p class="vazio">Nenhum produto encontrado{% if busca %} para “{{ busca }}”{% endif %}.</p>
+  {% endfor %}
+</div>
+{% endblock %}

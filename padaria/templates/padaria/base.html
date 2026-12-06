@@ -1,0 +1,58 @@
+{% load static %}<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Forno da Maria{% endblock %} · Padaria artesanal</title>
+  <link rel="stylesheet" href="{% static 'padaria/css/estilo.css' %}">
+</head>
+<body>
+  <div class="faixa">🕒 Peça online, escolha o horário e retire no <strong>Balcão Expresso</strong> — sem fila.</div>
+
+  <header class="topo">
+    <div class="container topo__linha">
+      <a class="marca" href="{% url 'padaria:inicio' %}">
+        <span class="marca__selo">FM</span>
+        <span>
+          <span class="marca__nome">Forno da Maria</span>
+          <span class="marca__sub">padaria artesanal desde 1998</span>
+        </span>
+      </a>
+      <nav class="menu">
+        <a href="{% url 'padaria:inicio' %}">Início</a>
+        <a href="{% url 'padaria:cardapio' %}">Cardápio</a>
+        <a href="{% url 'padaria:acompanhar' %}">Acompanhar pedido</a>
+        <a href="{% url 'padaria:avaliar' %}">Avaliar</a>
+        <a class="menu__sacola" href="{% url 'padaria:sacola' %}">Sacola <span class="contador">{{ itens_na_sacola }}</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container conteudo">
+    {% if messages %}
+      {% for mensagem in messages %}
+        <div class="aviso aviso--{{ mensagem.tags }}">{{ mensagem }}</div>
+      {% endfor %}
+    {% endif %}
+
+    {% block conteudo %}{% endblock %}
+  </main>
+
+  <footer class="rodape">
+    <div class="container rodape__grade">
+      <div>
+        <strong>Forno da Maria</strong><br>
+        Quadra 104, Bloco C, Loja 12 — Brasília/DF
+      </div>
+      <div>
+        <strong>Funcionamento</strong><br>
+        Todos os dias, das 6h30 às 20h
+      </div>
+      <div>
+        <strong>Fale com a gente</strong><br>
+        (61) 3333-0000 · contato@fornodamaria.com.br
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,53 @@
+{% extends "padaria/base.html" %}
+{% load padaria_extras %}
+
+{% block titulo %}{{ produto.nome }}{% endblock %}
+
+{% block conteudo %}
+<a class="voltar" href="{% url 'padaria:cardapio_categoria' produto.categoria.slug %}">← {{ produto.categoria.nome }}</a>
+
+<section class="detalhe">
+  <div class="detalhe__icone">{{ produto.icone }}</div>
+  <div>
+    <h1>{{ produto.nome }}</h1>
+    {% if produto.nota_media %}
+      <p class="estrelas">{{ produto.nota_media|estrelas }} <small>{{ produto.nota_media }} de 5</small></p>
+    {% endif %}
+    <p>{{ produto.descricao }}</p>
+    <p class="preco preco--grande">{{ produto.preco|reais }} <small>por {{ produto.get_unidade_display }}</small></p>
+
+    {% if produto.disponivel %}
+      <form method="post" action="{% url 'padaria:sacola_adicionar' produto.id %}" class="adicionar">
+        {% csrf_token %}
+        <input type="number" name="quantidade" value="1" min="1" aria-label="Quantidade">
+        <button class="botao" type="submit">Adicionar à sacola</button>
+      </form>
+    {% else %}
+      <span class="selo">Esgotado hoje</span>
+    {% endif %}
+
+    {% if fornadas %}
+      <h2 class="subtitulo">Sai do forno às</h2>
+      <div class="categorias">
+        {% for fornada in fornadas %}<span class="chip">{{ fornada.horario|time:"H:i" }}</span>{% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="avaliacoes">
+  <div class="secao__cabecalho">
+    <h2>O que os clientes dizem</h2>
+    <a href="{% url 'padaria:avaliar' %}?produto={{ produto.id }}">Avaliar este produto →</a>
+  </div>
+  {% for avaliacao in avaliacoes %}
+    <blockquote class="depoimento">
+      <span class="estrelas">{{ avaliacao.nota|estrelas }}</span>
+      <p>{{ avaliacao.comentario }}</p>
+      <cite>{{ avaliacao.nome }}</cite>
+    </blockquote>
+  {% empty %}
+    <p class="vazio">Ainda não há avaliações. Seja o primeiro!</p>
+  {% endfor %}
+</section>
+{% endblock %}

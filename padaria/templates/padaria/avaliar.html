@@ -1,0 +1,30 @@
+{% extends "padaria/base.html" %}
+
+{% block titulo %}Avaliar{% endblock %}
+
+{% block conteudo %}
+<section class="centralizado">
+  <h1>Como estava?</h1>
+  <p>Sua opinião ajuda a padaria a manter a qualidade do pão todos os dias.
+     Se algo veio errado, marque a opção abaixo: a equipe é avisada no painel.</p>
+  <form method="post" class="formulario formulario--estreito">
+    {% csrf_token %}
+    <label>{{ form.produto.label }} {{ form.produto }}</label>
+    {{ form.produto.errors }}
+    <label>{{ form.nome.label }} {{ form.nome }}</label>
+    {{ form.nome.errors }}
+    <fieldset>
+      <legend>Nota</legend>
+      <div class="opcoes opcoes--estrelas">
+        {% for opcao in form.nota %}
+          <label class="opcao">{{ opcao.tag }} <span>{{ opcao.choice_label }}</span></label>
+        {% endfor %}
+      </div>
+      {{ form.nota.errors }}
+    </fieldset>
+    <label>{{ form.comentario.label }} {{ form.comentario }}</label>
+    <label class="caixa">{{ form.teve_problema }} {{ form.teve_problema.label }}</label>
+    <button class="botao botao--largo" type="submit">Enviar avaliação</button>
+  </form>
+</section>
+{% endblock %}

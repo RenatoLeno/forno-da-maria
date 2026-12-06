@@ -1,0 +1,12 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+db.sqlite3
+.env
+.vscode/
+.idea/
+staticfiles/
+log_preparacao.txt
+prints/
+log_prints.txt
